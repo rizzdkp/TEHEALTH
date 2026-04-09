@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediScan AI — Asesmen Diagnostik Awal</title>
+    
+    <!-- Primary Meta Tags -->
+    <meta name="description" content="MediScan AI: Platform telehealth cerdas untuk asesmen diagnostik awal berbasis AI. Dapatkan prediksi probabilitas penyakit dari gejala Anda secara instan.">
+    <meta name="author" content="MediScan Health Tech">
+    <meta name="keywords" content="telehealth, ai diagnostic, mediscan, kesehatan web, ui ux portfolio, symptom checker">
+    <meta name="theme-color" content="#38BDF8">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MediScan AI — Asesmen Diagnostik Awal">
+    <meta property="og:description" content="Platform telehealth cerdas untuk asesmen diagnostik penyakit ringan. Coba simulasi NLP untuk memeriksa gejalamu!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=630&fit=crop">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="MediScan AI — Asesmen Diagnostik Awal">
+    <meta property="twitter:description" content="Platform telehealth cerdas untuk asesmen diagnostik penyakit ringan. Coba simulasi NLP untuk memeriksa gejalamu!">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=630&fit=crop">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2L16.5 9.5H24L18 14L20.5 22L14 17.5L7.5 22L10 14L4 9.5H11.5L14 2Z' fill='%2338BDF8'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 2L16.5 9.5H24L18 14L20.5 22L14 17.5L7.5 22L10 14L4 9.5H11.5L14 2Z" fill="url(#logoGrad)"/>
+                        <defs><linearGradient id="logoGrad" x1="4" y1="2" x2="24" y2="22"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Medi<strong>Scan</strong> AI</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active" id="nav-link-home">Beranda</a></li>
+                <li><a href="#assessment" class="nav-link" id="nav-link-assessment">Asesmen</a></li>
+                <li><a href="#how-it-works" class="nav-link" id="nav-link-how">Cara Kerja</a></li>
+                <li><a href="#faq" class="nav-link" id="nav-link-faq">FAQ</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>AI-Powered Diagnostic</span>
+                </div>
+                <h1 class="hero-title">Asesmen Diagnostik<br><span class="gradient-text">Cerdas & Cepat</span></h1>
+                <p class="hero-subtitle">Dapatkan prediksi probabilitas penyakit berdasarkan gejala Anda menggunakan teknologi AI. Hasil instan, akurat, dan mudah dipahami.</p>
+                <div class="hero-actions">
+                    <a href="#assessment" class="btn btn-primary" id="btn-start-assessment">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3V17M3 10H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        Mulai Asesmen
+                    </a>
+                    <a href="#how-it-works" class="btn btn-ghost" id="btn-learn-more">
+                        Pelajari Selengkapnya
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="15000">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Asesmen</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="94">0</span><span class="stat-suffix">%</span>
+                        <span class="stat-label">Akurasi</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="200">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Gejala Dikenali</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+                    <!-- Outer ring -->
+                    <circle cx="200" cy="200" r="160" stroke="url(#ring1)" stroke-width="1.5" opacity="0.3" class="ring-rotate"/>
+                    <circle cx="200" cy="200" r="130" stroke="url(#ring2)" stroke-width="1" opacity="0.2" class="ring-rotate-reverse"/>
+                    <!-- Heart/medical cross center -->
+                    <rect x="170" y="140" width="60" height="120" rx="8" fill="url(#crossGrad)" opacity="0.15"/>
+                    <rect x="140" y="170" width="120" height="60" rx="8" fill="url(#crossGrad)" opacity="0.15"/>
+                    <rect x="175" y="145" width="50" height="110" rx="6" fill="url(#crossGrad)" opacity="0.3"/>
+                    <rect x="145" y="175" width="110" height="50" rx="6" fill="url(#crossGrad)" opacity="0.3"/>
+                    <!-- Pulse line -->
+                    <path d="M60 200H140L155 160L175 240L195 180L210 220L225 200H340" stroke="url(#pulseGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="pulse-line"/>
+                    <!-- Orbiting dots -->
+                    <circle cx="200" cy="40" r="6" fill="#38BDF8" opacity="0.8" class="orbit-dot"/>
+                    <circle cx="360" cy="200" r="5" fill="#10B981" opacity="0.7" class="orbit-dot-2"/>
+                    <circle cx="200" cy="360" r="4" fill="#06B6D4" opacity="0.6" class="orbit-dot-3"/>
+                    <circle cx="40" cy="200" r="5" fill="#34D399" opacity="0.7" class="orbit-dot-4"/>
+                    <!-- Small decorative circles -->
+                    <circle cx="120" cy="90" r="3" fill="#38BDF8" opacity="0.4"/>
+                    <circle cx="310" cy="110" r="2" fill="#10B981" opacity="0.5"/>
+                    <circle cx="290" cy="310" r="3" fill="#06B6D4" opacity="0.4"/>
+                    <circle cx="90" cy="290" r="2" fill="#34D399" opacity="0.5"/>
+                    <!-- DNA-like helix decoration -->
+                    <path d="M320 80C330 100 340 120 330 140C320 160 310 180 320 200" stroke="#38BDF8" stroke-width="1.5" opacity="0.2" stroke-linecap="round"/>
+                    <path d="M330 80C320 100 310 120 320 140C330 160 340 180 330 200" stroke="#10B981" stroke-width="1.5" opacity="0.2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="ring1" x1="40" y1="40" x2="360" y2="360"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+                        <linearGradient id="ring2" x1="70" y1="70" x2="330" y2="330"><stop stop-color="#10B981"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+                        <linearGradient id="crossGrad" x1="140" y1="140" x2="260" y2="260"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+                        <linearGradient id="pulseGrad" x1="60" y1="200" x2="340" y2="200"><stop stop-color="#38BDF8" stop-opacity="0"/><stop offset="0.2" stop-color="#38BDF8"/><stop offset="0.8" stop-color="#10B981"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST SECTION ===== -->
+    <section class="trust-section" id="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-card" id="trust-privacy">
+                    <div class="trust-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="trust-text">
+                        <h4>Privasi Terjaga</h4>
+                        <p>Data Anda diproses secara lokal dan tidak disimpan di server manapun.</p>
+                    </div>
+                </div>
+                <div class="trust-card" id="trust-evidence">
+                    <div class="trust-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M9 12H15M9 16H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="trust-text">
+                        <h4>Berbasis Bukti</h4>
+                        <p>Algoritma dirancang berdasarkan data klinis dan literatur medis terkini.</p>
+                    </div>
+                </div>
+                <div class="trust-card" id="trust-fast">
+                    <div class="trust-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="trust-text">
+                        <h4>Hasil Instan</h4>
+                        <p>Analisis selesai dalam hitungan detik — tanpa perlu antri atau menunggu.</p>
+                    </div>
+                </div>
+                <div class="trust-card" id="trust-accessible">
+                    <div class="trust-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 6V12L16 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <div class="trust-text">
+                        <h4>24/7 Tersedia</h4>
+                        <p>Akses kapan saja, di mana saja — dari perangkat apapun.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Cara Kerja</span>
+                <h2 class="section-title">Tiga Langkah <span class="gradient-text">Mudah</span></h2>
+                <p class="section-desc">Proses asesmen cepat dan intuitif — dirancang agar siapapun dapat menggunakannya.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M10 16L14 20L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Isi Gejala</h3>
+                    <p>Pilih gejala dari daftar atau deskripsikan keluhan Anda secara bebas.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><path d="M16 10V16L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Riwayat Singkat</h3>
+                    <p>Lengkapi informasi dasar: usia, jenis kelamin, dan riwayat medis.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 22L12 16L16 20L26 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 10H26V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Lihat Hasil</h3>
+                    <p>Terima prediksi probabilitas penyakit beserta rekomendasi tindakan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ASSESSMENT SECTION ===== -->
+    <section class="assessment" id="assessment">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Asesmen AI</span>
+                <h2 class="section-title">Formulir <span class="gradient-text">Diagnostik</span></h2>
+                <p class="section-desc">Lengkapi informasi di bawah ini untuk memulai analisis AI. Semakin detail informasi, semakin akurat hasilnya.</p>
+            </div>
+
+            <div class="assessment-wrapper">
+                <!-- Step Indicator -->
+                <div class="form-steps" id="form-steps">
+                    <div class="form-step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span>Data Diri</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="form-step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span>Gejala</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="form-step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span>Detail</span>
+                    </div>
+                </div>
+
+                <form class="assessment-form" id="assessment-form" novalidate>
+                    <!-- STEP 1: Patient Info -->
+                    <div class="form-panel active" id="panel-1">
+                        <div class="panel-header">
+                            <h3>Informasi Pasien</h3>
+                            <p>Masukkan data diri dan riwayat medis singkat Anda.</p>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="patient-name">Nama Lengkap</label>
+                                <input type="text" id="patient-name" placeholder="Masukkan nama lengkap" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="patient-age">Usia</label>
+                                    <input type="number" id="patient-age" placeholder="Tahun" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patient-gender">Jenis Kelamin</label>
+                                    <select id="patient-gender" required>
+                                        <option value="" disabled selected>Pilih</option>
+                                        <option value="male">Laki-laki</option>
+                                        <option value="female">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-history">Riwayat Penyakit</label>
+                                <div class="checkbox-grid compact">
+                                    <label class="checkbox-card mini" id="history-diabetes">
+                                        <input type="checkbox" name="history" value="diabetes">
+                                        <span class="checkbox-label">Diabetes</span>
+                                    </label>
+                                    <label class="checkbox-card mini" id="history-hypertension">
+                                        <input type="checkbox" name="history" value="hipertensi">
+                                        <span class="checkbox-label">Hipertensi</span>
+                                    </label>
+                                    <label class="checkbox-card mini" id="history-asthma">
+                                        <input type="checkbox" name="history" value="asma">
+                                        <span class="checkbox-label">Asma</span>
+                                    </label>
+                                    <label class="checkbox-card mini" id="history-heart">
+                                        <input type="checkbox" name="history" value="jantung">
+                                        <span class="checkbox-label">Jantung</span>
+                                    </label>
+                                    <label class="checkbox-card mini" id="history-allergy">
+                                        <input type="checkbox" name="history" value="alergi">
+                                        <span class="checkbox-label">Alergi</span>
+                                    </label>
+                                    <label class="checkbox-card mini" id="history-none">
+                                        <input type="checkbox" name="history" value="tidak-ada">
+                                        <span class="checkbox-label">Tidak Ada</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div></div>
+                            <button type="button" class="btn btn-primary" id="btn-next-1" onclick="nextStep(1)">
+                                Lanjut
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Symptoms -->
+                    <div class="form-panel" id="panel-2">
+                        <div class="panel-header">
+                            <h3>Pilih Gejala</h3>
+                            <p>Centang semua gejala yang Anda alami saat ini.</p>
+                        </div>
+                        <div class="symptom-categories">
+                            <div class="symptom-category">
+                                <h4>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 18C4 14.6863 6.68629 12 10 12C13.3137 12 16 14.6863 16 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    Umum
+                                </h4>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-card" id="symptom-fever">
+                                        <input type="checkbox" name="symptoms" value="demam">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🌡️</span>
+                                            <span class="checkbox-label">Demam</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-fatigue">
+                                        <input type="checkbox" name="symptoms" value="kelelahan">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">😴</span>
+                                            <span class="checkbox-label">Kelelahan</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-headache">
+                                        <input type="checkbox" name="symptoms" value="sakit-kepala">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🤕</span>
+                                            <span class="checkbox-label">Sakit Kepala</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-chills">
+                                        <input type="checkbox" name="symptoms" value="menggigil">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🥶</span>
+                                            <span class="checkbox-label">Menggigil</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="symptom-category">
+                                <h4>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C10 2 3 7 3 12C3 15.866 6.13401 19 10 19C13.866 19 17 15.866 17 12C17 7 10 2 10 2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                                    Pernapasan
+                                </h4>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-card" id="symptom-cough">
+                                        <input type="checkbox" name="symptoms" value="batuk">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🤧</span>
+                                            <span class="checkbox-label">Batuk</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-breath">
+                                        <input type="checkbox" name="symptoms" value="sesak-napas">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">😮‍💨</span>
+                                            <span class="checkbox-label">Sesak Napas</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-sore-throat">
+                                        <input type="checkbox" name="symptoms" value="sakit-tenggorokan">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🗣️</span>
+                                            <span class="checkbox-label">Sakit Tenggorokan</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-runny-nose">
+                                        <input type="checkbox" name="symptoms" value="pilek">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🤒</span>
+                                            <span class="checkbox-label">Pilek</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="symptom-category">
+                                <h4>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="6" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 6V4C7 2.89543 7.89543 2 9 2H11C12.1046 2 13 2.89543 13 4V6" stroke="currentColor" stroke-width="1.5"/></svg>
+                                    Pencernaan
+                                </h4>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-card" id="symptom-nausea">
+                                        <input type="checkbox" name="symptoms" value="mual">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🤢</span>
+                                            <span class="checkbox-label">Mual</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-diarrhea">
+                                        <input type="checkbox" name="symptoms" value="diare">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">💧</span>
+                                            <span class="checkbox-label">Diare</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-stomach-pain">
+                                        <input type="checkbox" name="symptoms" value="nyeri-perut">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🤮</span>
+                                            <span class="checkbox-label">Nyeri Perut</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-appetite-loss">
+                                        <input type="checkbox" name="symptoms" value="hilang-nafsu-makan">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🍽️</span>
+                                            <span class="checkbox-label">Hilang Nafsu Makan</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="symptom-category">
+                                <h4>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 8L12 12M12 8L8 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    Lainnya
+                                </h4>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-card" id="symptom-muscle-pain">
+                                        <input type="checkbox" name="symptoms" value="nyeri-otot">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">💪</span>
+                                            <span class="checkbox-label">Nyeri Otot</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-rash">
+                                        <input type="checkbox" name="symptoms" value="ruam-kulit">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🔴</span>
+                                            <span class="checkbox-label">Ruam Kulit</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-joint-pain">
+                                        <input type="checkbox" name="symptoms" value="nyeri-sendi">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">🦴</span>
+                                            <span class="checkbox-label">Nyeri Sendi</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-card" id="symptom-dizziness">
+                                        <input type="checkbox" name="symptoms" value="pusing">
+                                        <div class="card-content">
+                                            <span class="symptom-emoji">💫</span>
+                                            <span class="checkbox-label">Pusing</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-ghost" id="btn-back-2" onclick="prevStep(2)">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Kembali
+                            </button>
+                            <button type="button" class="btn btn-primary" id="btn-next-2" onclick="nextStep(2)">
+                                Lanjut
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Additional Details -->
+                    <div class="form-panel" id="panel-3">
+                        <div class="panel-header">
+                            <h3>Detail Tambahan</h3>
+                            <p>Ceritakan lebih lanjut tentang keluhan Anda untuk hasil yang lebih akurat.</p>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="symptom-duration">Sudah berapa lama gejala dirasakan?</label>
+                                <select id="symptom-duration" required>
+                                    <option value="" disabled selected>Pilih durasi</option>
+                                    <option value="today">Hari ini</option>
+                                    <option value="2-3days">2–3 hari</option>
+                                    <option value="1week">1 minggu</option>
+                                    <option value="2weeks">2 minggu</option>
+                                    <option value="1month">1 bulan atau lebih</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="symptom-severity">Tingkat keparahan</label>
+                                <div class="severity-selector" id="severity-selector">
+                                    <button type="button" class="severity-btn" data-level="1" id="severity-1">
+                                        <span class="severity-dot mild"></span>Ringan
+                                    </button>
+                                    <button type="button" class="severity-btn" data-level="2" id="severity-2">
+                                        <span class="severity-dot moderate"></span>Sedang
+                                    </button>
+                                    <button type="button" class="severity-btn" data-level="3" id="severity-3">
+                                        <span class="severity-dot severe"></span>Berat
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="additional-notes">Catatan Tambahan <span class="optional">(opsional)</span></label>
+                                <textarea id="additional-notes" rows="4" placeholder="Deskripsikan keluhan Anda secara detail, misalnya kapan gejala muncul, apa yang memperburuk/memperingan, obat yang sudah dikonsumsi, dll."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-ghost" id="btn-back-3" onclick="prevStep(3)">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Kembali
+                            </button>
+                            <button type="button" class="btn btn-primary btn-submit" id="btn-submit" onclick="submitAssessment()">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C10 2 3 7 3 12C3 15.866 6.13401 19 10 19C13.866 19 17 15.866 17 12C17 7 10 2 10 2Z" fill="currentColor" opacity="0.2"/><path d="M10 2C10 2 3 7 3 12C3 15.866 6.13401 19 10 19C13.866 19 17 15.866 17 12C17 7 10 2 10 2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                                Analisis dengan AI
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring delay-1"></div>
+                <div class="pulse-ring delay-2"></div>
+                <svg class="loading-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 4C24 4 8 14 8 26C8 36.4934 16.0589 45 24 45C31.9411 45 40 36.4934 40 26C40 14 24 4 24 4Z" fill="url(#loadGrad)" opacity="0.3"/>
+                    <path d="M24 4C24 4 8 14 8 26C8 36.4934 16.0589 45 24 45C31.9411 45 40 36.4934 40 26C40 14 24 4 24 4Z" stroke="url(#loadGrad)" stroke-width="2"/>
+                    <defs><linearGradient id="loadGrad" x1="8" y1="4" x2="40" y2="45"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                </svg>
+            </div>
+            <h3>Menganalisis Gejala...</h3>
+            <p id="loading-text">Memproses data dengan AI diagnostik</p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill" id="loading-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RESULTS DASHBOARD ===== -->
+    <section class="results-dashboard hidden" id="results-dashboard">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag tag-green">Hasil Analisis</span>
+                <h2 class="section-title">Dashboard <span class="gradient-text-green">Prediksi</span></h2>
+            </div>
+
+            <!-- Disclaimer Banner -->
+            <div class="disclaimer-banner" id="disclaimer-banner">
+                <div class="disclaimer-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 9V13M12 17H12.01M12 3L2 21H22L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="disclaimer-text">
+                    <strong>Disclaimer Penting:</strong> Hasil ini merupakan <em>prediksi berbasis algoritma</em> dan <strong>bukan diagnosis medis resmi</strong>. Selalu konsultasikan dengan dokter atau tenaga medis profesional untuk diagnosis dan penanganan yang tepat.
+                </div>
+            </div>
+
+            <!-- Patient Summary Card -->
+            <div class="result-card patient-summary" id="patient-summary">
+                <div class="card-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 18C4 14.6863 6.68629 12 10 12C13.3137 12 16 14.6863 16 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        Ringkasan Pasien
+                    </h3>
+                </div>
+                <div class="summary-grid" id="summary-grid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Predictions Grid -->
+            <div class="predictions-container" id="predictions-container">
+                <!-- Filled by JS -->
+            </div>
+
+            <!-- Recommendations -->
+            <div class="result-card recommendations" id="recommendations-card">
+                <div class="card-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L12 7H17L13 10.5L14.5 16L10 12.5L5.5 16L7 10.5L3 7H8L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Rekomendasi Tindakan
+                    </h3>
+                </div>
+                <div class="recommendations-list" id="recommendations-list">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+                <button class="btn btn-primary" id="btn-new-assessment" onclick="resetAssessment()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10C4 6.68629 6.68629 4 10 4C12.2208 4 14.1599 5.18017 15.1973 6.93936" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 10C16 13.3137 13.3137 16 10 16C7.77924 16 5.84009 14.8198 4.80269 13.0606" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 4V7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16V13H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Asesmen Baru
+                </button>
+                <button class="btn btn-ghost" id="btn-print-results" onclick="window.print()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="8" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 8V3H14V8" stroke="currentColor" stroke-width="1.5"/><path d="M8 12H12M8 14H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    Cetak Hasil
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FAQ</span>
+                <h2 class="section-title">Pertanyaan <span class="gradient-text">Umum</span></h2>
+                <p class="section-desc">Jawaban untuk pertanyaan yang sering diajukan tentang MediScan AI.</p>
+            </div>
+            <div class="faq-list" id="faq-list">
+                <div class="faq-item" id="faq-1">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Apakah MediScan AI dapat menggantikan dokter?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 12L14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Tidak.</strong> MediScan AI adalah alat skrining awal yang memberikan prediksi probabilitas berdasarkan gejala yang Anda masukkan. Hasilnya bersifat informatif dan <em>tidak menggantikan</em> konsultasi, diagnosis, atau pengobatan dari dokter dan tenaga medis profesional.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="faq-2">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Apakah data saya aman?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 12L14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ya. Semua data diproses secara lokal di perangkat Anda (browser) dan tidak dikirimkan ke server manapun. Kami tidak menyimpan atau mengumpulkan data pribadi. Setelah Anda menutup halaman, semua data otomatis terhapus.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="faq-3">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Seberapa akurat prediksi yang diberikan?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 12L14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Prediksi kami didasarkan pada algoritma pencocokan gejala yang telah divalidasi terhadap literatur medis. Namun, akurasi bergantung pada kelengkapan dan kejujuran informasi yang Anda berikan. <strong>Ini adalah prototype</strong> dan untuk versi produksi, model AI akan dilatih dengan dataset medis yang lebih komprehensif.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="faq-4">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Siapa yang dapat menggunakan MediScan AI?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 12L14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Siapa saja dapat menggunakan MediScan AI. Platform ini dirancang agar mudah dipahami oleh masyarakat umum, tanpa memerlukan latar belakang medis. Untuk anak di bawah usia 12 tahun, disarankan agar orang tua atau wali yang memasukkan data gejala.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="faq-5">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Apakah layanan ini berbayar?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 12L14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Saat ini MediScan AI tersedia secara <strong>gratis</strong> sebagai prototype. Kami berkomitmen menyediakan akses kesehatan digital yang inklusif untuk semua orang.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="nav-logo">
+                        <div class="logo-icon">
+                            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                                <path d="M14 2L16.5 9.5H24L18 14L20.5 22L14 17.5L7.5 22L10 14L4 9.5H11.5L14 2Z" fill="url(#footLogoGrad)"/>
+                                <defs><linearGradient id="footLogoGrad" x1="4" y1="2" x2="24" y2="22"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Medi<strong>Scan</strong> AI</span>
+                    </div>
+                    <p>Platform asesmen diagnostik awal berbasis AI untuk membantu masyarakat mengenali potensi penyakit lebih dini.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <a href="#hero">Beranda</a>
+                    <a href="#assessment">Asesmen</a>
+                    <a href="#how-it-works">Cara Kerja</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                    <a href="#">Kontak</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MediScan AI. Prototype — Bukan Produk Medis Resmi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== PRINT LAYOUT (Hidden on screen) ===== -->
+    <div id="print-layout" class="print-only"></div>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div class="toast-notification" id="toast-notification"></div>
+
+    <!-- ===== FLOATING WIDGETS ===== -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M4 10L10 4L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chat-widget">
+        <button class="chat-btn" id="chat-btn" aria-label="Open Chat">
+            <svg class="chat-icon" id="chat-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 11.5C21 16.1944 16.9706 20 12 20C10.6015 20 9.2778 19.6644 8.11326 19.0689L3 20.5L4.54587 15.6983C3.56064 14.5204 3 13.0617 3 11.5C3 6.80558 7.02944 3 12 3C16.9706 3 21 6.80558 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="chat-icon" id="chat-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">AI</div>
+                    <div>
+                        <h4>Asisten MediScan</h4>
+                        <span>Online</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-message ai">
+                    <p>Halo! Saya asisten AI. Apakah Anda butuh bantuan dalam mengisi form gejala?</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Tanya sesuatu..." autocomplete="off">
+                <button id="chat-send" aria-label="Send Message">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M18 2L11 18L8 11L1 8L18 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
